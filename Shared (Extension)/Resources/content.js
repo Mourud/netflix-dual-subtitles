@@ -49,7 +49,6 @@ async function translateNestedText(element) {
 let prevText;
 async function runExtensionLogic() {
   API_KEY = (await browser.storage.local.get("apiKey")).apiKey;
-  console.log("API_KEY:", API_KEY);
   const og_div = document.querySelector(".player-timedtext");
   const my_div_shell = document.querySelector(".nds-player-timedtext");
   if (my_div_shell) {
@@ -106,10 +105,11 @@ observer.observe(document.body, { childList: true, subtree: true });
 
 browser.storage.onChanged.addListener((changes, areaName) => {
   const { isChecked, apiKey } = changes;
-  const isEnabled = isChecked.newValue;
-  API_KEY = apiKey.newValue;
-  if (areaName === "local") {
-    if (isEnabled) {
+  if (apiKey) {
+    API_KEY = apiKey.newValue;
+  }
+  if (areaName === "local" && isChecked) {
+    if (isChecked.newValue) {
       observer.observe(document.body, { childList: true, subtree: true });
     } else {
       const my_div_shell = document.querySelector(".nds-player-timedtext");
